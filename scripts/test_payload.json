@@ -1,0 +1,14 @@
+{
+  "sessionState": {
+    "intent": {
+      "name": "CheckSymptomIntent",
+      "slots": {
+        "Symptom": {
+          "value": {
+            "interpretedValue": "fever"
+          }
+        }
+      }
+    }
+  }
+}

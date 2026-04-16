@@ -1,0 +1,21 @@
+{
+  "intentName": "CheckSymptomIntent",
+  "sampleUtterances": [
+    {"utterance": "I have a symptom"},
+    {"utterance": "I am experiencing something"},
+    {"utterance": "I feel unwell"},
+    {"utterance": "I need to check a symptom"},
+    {"utterance": "Can you help me with a symptom"},
+    {"utterance": "Check my symptom"},
+    {"utterance": "What could this be"}
+  ],
+  "slotPriorities": [
+    {"priority": 1, "slotName": "Symptom"}
+  ],
+  "fulfillmentCodeHook": {
+    "enabled": true,
+    "fulfillmentUpdatesSpecification": {
+      "active": false
+    }
+  }
+}

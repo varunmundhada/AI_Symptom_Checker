@@ -1,0 +1,78 @@
+{
+  "botName": "SymptomCheckerBot",
+  "description": "AI-based symptom checker chatbot with voice support",
+  "locale": "en_US",
+  "voiceId": "Joanna",
+  "childDirected": false,
+  "intents": [
+    {
+      "name": "CheckSymptomIntent",
+      "description": "Captures a symptom from the user and returns possible conditions",
+      "sampleUtterances": [
+        "I have a {Symptom}",
+        "I am experiencing {Symptom}",
+        "I feel {Symptom}",
+        "My symptom is {Symptom}",
+        "I've been having {Symptom}",
+        "I'm suffering from {Symptom}",
+        "Can you check {Symptom}",
+        "{Symptom}"
+      ],
+      "slots": [
+        {
+          "name": "Symptom",
+          "slotType": "AMAZON.FreeFormInput",
+          "slotConstraint": "Required",
+          "valueElicitationPrompt": {
+            "messages": [
+              {
+                "contentType": "PlainText",
+                "content": "What symptom are you experiencing?"
+              }
+            ],
+            "maxAttempts": 3
+          }
+        }
+      ],
+      "fulfillmentActivity": {
+        "type": "CodeHook",
+        "codeHook": {
+          "uri": "arn:aws:lambda:ap-south-1:027423573902:function:SymptomCheckerFunction",
+          "messageVersion": "1.0"
+        }
+      }
+    },
+    {
+      "name": "FallbackIntent",
+      "description": "Handles unrecognized input",
+      "fulfillmentActivity": {
+        "type": "ReturnIntent"
+      },
+      "conclusionStatement": {
+        "messages": [
+          {
+            "contentType": "PlainText",
+            "content": "I'm sorry, I didn't understand that. Please describe a symptom you're experiencing."
+          }
+        ]
+      }
+    }
+  ],
+  "clarificationPrompt": {
+    "messages": [
+      {
+        "contentType": "PlainText",
+        "content": "I didn't quite get that. Could you describe your symptom?"
+      }
+    ],
+    "maxAttempts": 2
+  },
+  "abortStatement": {
+    "messages": [
+      {
+        "contentType": "PlainText",
+        "content": "I'm having trouble understanding. Please try again or consult a doctor."
+      }
+    ]
+  }
+}
